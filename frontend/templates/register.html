@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Register · ScamShield{% endblock %}
+
+{% block content %}
+<section class="container auth-wrapper">
+  <div class="card auth-card">
+    <span class="eyebrow">Create Account</span>
+    <h1>Join ScamShield</h1>
+    <p class="auth-subtitle">Set up your private workspace to scan messages and track threats.</p>
+
+    <form method="POST" action="{{ url_for('auth.register') }}" novalidate>
+      {{ form.hidden_tag() }}
+
+      <div class="form-group">
+        <label class="form-label" for="full_name">{{ form.full_name.label.text }}</label>
+        {{ form.full_name(id="full_name", class="form-control", placeholder="Jane Doe", autocomplete="name") }}
+        {% for error in form.full_name.errors %}
+          <div class="field-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="email">{{ form.email.label.text }}</label>
+        {{ form.email(id="email", class="form-control", placeholder="you@example.com", autocomplete="email") }}
+        {% for error in form.email.errors %}
+          <div class="field-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">{{ form.password.label.text }}</label>
+        <div class="password-field">
+          {{ form.password(id="password", class="form-control", placeholder="At least 8 characters", autocomplete="new-password") }}
+          <button type="button" class="toggle-password" data-toggle-password="password" aria-pressed="false">
+            Show
+          </button>
+        </div>
+        {% for error in form.password.errors %}
+          <div class="field-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="confirm_password">{{ form.confirm_password.label.text }}</label>
+        <div class="password-field">
+          {{ form.confirm_password(id="confirm_password", class="form-control", placeholder="Re-enter your password", autocomplete="new-password") }}
+          <button type="button" class="toggle-password" data-toggle-password="confirm_password" aria-pressed="false">
+            Show
+          </button>
+        </div>
+        {% for error in form.confirm_password.errors %}
+          <div class="field-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="form-group">
+        <label class="checkbox-label">
+          {{ form.agree_terms() }}
+          <span>{{ form.agree_terms.label.text }}</span>
+        </label>
+        {% for error in form.agree_terms.errors %}
+          <div class="field-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+    </form>
+
+    <div class="auth-footer">
+      Already have an account? <a href="{{ url_for('auth.login') }}">Sign in</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

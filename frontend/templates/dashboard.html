@@ -1,0 +1,86 @@
+{% extends "workspace_base.html" %}
+
+{% block title %}Dashboard · ScamShield{% endblock %}
+
+{% block workspace_content %}
+<div class="card">
+  <span class="eyebrow">Protected Workspace</span>
+  <h1>Welcome back, {{ user.full_name }}!</h1>
+  <p class="muted" style="margin-top:0.35rem;">Your digital safety overview at a glance.</p>
+</div>
+
+<div class="grid-4">
+  <div class="card">
+    <div class="stat-value">{{ stats.total_scans }}</div>
+    <div class="stat-label">Total scans</div>
+  </div>
+  <div class="card">
+    <div class="stat-value" style="color:#fca5a5;">{{ stats.scam_count }}</div>
+    <div class="stat-label">Potential scams detected</div>
+  </div>
+  <div class="card">
+    <div class="stat-value" style="color:#86efac;">{{ stats.legit_count }}</div>
+    <div class="stat-label">Classified legitimate</div>
+  </div>
+  <div class="card">
+    <div class="stat-value" style="color:var(--accent-cyan);">{{ stats.scam_rate }}%</div>
+    <div class="stat-label">Scam rate (of your scans)</div>
+  </div>
+</div>
+
+<div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap;">
+  <div>
+    <h2 style="font-size:1.2rem; margin-bottom:0.25rem;">Analyse a suspicious message</h2>
+    <p class="muted" style="font-size:0.93rem;">
+      Paste an SMS, WhatsApp message, or email to inspect indicators, URLs, and risk score.
+    </p>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('scanner.scan_message') }}">New Scan</a>
+</div>
+
+<div class="card">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; gap:0.75rem; flex-wrap:wrap;">
+    <h2 style="font-size:1.2rem;">Recent Activity</h2>
+    <a href="{{ url_for('main.history') }}">View all history</a>
+  </div>
+
+  {% if recent_scans %}
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Message</th>
+            <th>Channel</th>
+            <th>Classification</th>
+            <th>Risk Score</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for scan in recent_scans %}
+            <tr>
+              <td>{{ scan.message_text[:72] }}{% if scan.message_text|length > 72 %}...{% endif %}</td>
+              <td>{{ scan.message_type }}</td>
+              <td>
+                <span class="badge badge-{{ scan.classification|lower }}">{{ scan.classification }}</span>
+              </td>
+              <td>
+                <strong>{{ scan.risk_score }}/100</strong>
+                <span class="badge badge-{{ scan.risk_level|lower }}">{{ scan.risk_level }}</span>
+              </td>
+              <td>
+                <a class="btn btn-outline btn-sm" href="{{ url_for('scanner.view_result', scan_id=scan.id) }}">Inspect</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div style="padding:1.5rem 0; text-align:center;">
+      <p class="muted" style="margin-bottom:1rem;">You haven't scanned any messages yet.</p>
+      <a class="btn btn-primary" href="{{ url_for('scanner.scan_message') }}">Start Your First Scan</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

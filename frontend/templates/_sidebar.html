@@ -1,0 +1,29 @@
+<div>
+  <button
+    type="button"
+    class="btn btn-outline sidebar-toggle"
+    data-sidebar-toggle
+    aria-expanded="false"
+    aria-controls="workspace-sidebar"
+  >
+    Menu
+  </button>
+
+  <aside id="workspace-sidebar" class="sidebar" aria-label="Workspace navigation">
+    <div class="sidebar-title">Main Menu</div>
+    <nav class="sidebar-nav">
+      <a class="sidebar-link {% if request.endpoint == 'main.dashboard' %}active{% endif %}" href="{{ url_for('main.dashboard') }}">Overview</a>
+      <a class="sidebar-link {% if request.endpoint == 'scanner.scan_message' %}active{% endif %}" href="{{ url_for('scanner.scan_message') }}">New Scan</a>
+      <a class="sidebar-link {% if request.endpoint == 'main.history' %}active{% endif %}" href="{{ url_for('main.history') }}">Scan History</a>
+      <a class="sidebar-link {% if request.endpoint == 'main.insights' %}active{% endif %}" href="{{ url_for('main.insights') }}">Threat Insights</a>
+      <a class="sidebar-link {% if request.endpoint == 'main.feedback' %}active{% endif %}" href="{{ url_for('main.feedback') }}">Feedback</a>
+      <a class="sidebar-link {% if request.endpoint == 'main.settings' %}active{% endif %}" href="{{ url_for('main.settings') }}">Settings</a>
+    </nav>
+    <div style="margin-top:1rem; padding-top:0.9rem; border-top:1px solid var(--border-subtle);">
+      <form method="POST" action="{{ url_for('auth.logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+        <button type="submit" class="btn btn-outline btn-block">Logout</button>
+      </form>
+    </div>
+  </aside>
+</div>

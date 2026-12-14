@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}ScamShield · Think Before You Click{% endblock %}
+
+{% block content %}
+<section class="container hero">
+  <div>
+    <span class="eyebrow">AI-Powered Cybersecurity</span>
+    <h1>Think Before You Click.<br />Stay Safe Online.</h1>
+    <p>
+      Analyse suspicious SMS, email, and WhatsApp messages, inspect risky URLs safely,
+      and get clear explanations before taking action.
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="{{ url_for('scanner.scan_message') }}">Scan a Message</a>
+      {% if current_user.is_authenticated %}
+        <a class="btn btn-outline" href="{{ url_for('main.dashboard') }}">Open Dashboard</a>
+      {% else %}
+        <a class="btn btn-outline" href="{{ url_for('auth.register') }}">Create Free Account</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="font-size:1.15rem; margin-bottom:0.5rem;">Quick Message Scanner</h2>
+    <p class="muted" style="font-size:0.92rem; margin-bottom:1rem;">
+      Paste a suspicious SMS, email or WhatsApp message to run AI detection, indicator checks, and URL inspection.
+    </p>
+    <form method="POST" action="{{ url_for('scanner.scan_message') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+      <input type="hidden" name="message_type" value="SMS" />
+      <textarea
+        class="form-control"
+        name="message_text"
+        rows="4"
+        required
+        minlength="5"
+        placeholder="Paste your suspicious SMS, email or WhatsApp message here..."
+      ></textarea>
+      <div style="margin-top:1rem; display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+        <span class="muted" style="font-size:0.84rem;">
+          {% if current_user.is_authenticated %}Saves automatically to your history{% else %}Guest scans include downloadable PDF reports{% endif %}
+        </span>
+        <button type="submit" class="btn btn-primary">Scan Now</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section id="features" class="container section">
+  <div class="section-header">
+    <h2>Core Capabilities</h2>
+    <p>Built to explain why a message is risky, not just return a label.</p>
+  </div>
+  <div class="grid-4">
+    <div class="card feature-card">
+      <h3>AI Detection</h3>
+      <p>Trained machine learning models classify phishing and scam patterns across SMS, email, and chat.</p>
+    </div>
+    <div class="card feature-card">
+      <h3>URL Analysis</h3>
+      <p>Inspects extracted links safely without opening them—checking HTTPS, IP hostnames, and shorteners.</p>
+    </div>
+    <div class="card feature-card">
+      <h3>Risk Assessment</h3>
+      <p>Combines model confidence, threat indicators, and link findings into a 0–100 risk score.</p>
+    </div>
+    <div class="card feature-card">
+      <h3>Clear Explanations</h3>
+      <p>Provides simple everyday guidance upfront with expandable technical details when needed.</p>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="container section">
+  <div class="section-header">
+    <h2>How ScamShield Works</h2>
+    <p>Three quick steps from suspicious message to actionable safety advice.</p>
+  </div>
+  <div class="grid-3">
+    <div class="card feature-card">
+      <h3>1. Paste Message</h3>
+      <p>Copy a suspicious SMS, email, or WhatsApp text into your protected workspace.</p>
+    </div>
+    <div class="card feature-card">
+      <h3>2. Multi-Layer Inspection</h3>
+      <p>ScamShield runs ML prediction, phrase-level rule indicators, and safe URL checks.</p>
+    </div>
+    <div class="card feature-card">
+      <h3>3. Understand &amp; Act</h3>
+      <p>Review detected red flags, risk severity, and recommended steps to stay protected.</p>
+    </div>
+  </div>
+</section>
+
+<section id="security" class="container section">
+  <div class="card">
+    <h2 style="font-size:1.45rem; margin-bottom:0.5rem;">Privacy &amp; Security First</h2>
+    <p class="muted">
+      Passwords are stored using strong cryptographic hashing, sessions are protected with
+      HttpOnly cookies and CSRF tokens, and each user's scan history remains strictly private.
+    </p>
+  </div>
+</section>
+{% endblock %}

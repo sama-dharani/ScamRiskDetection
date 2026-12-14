@@ -1,0 +1,75 @@
+{% extends "workspace_base.html" %}
+
+{% block title %}Settings · ScamShield{% endblock %}
+
+{% block workspace_content %}
+<div class="card">
+  <h1>Account &amp; Privacy Settings</h1>
+  <p class="muted" style="margin-top:0.25rem;">Manage your profile, password, and saved scan history.</p>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <h2 style="font-size:1.15rem; margin-bottom:0.9rem;">Profile</h2>
+    <form method="POST" action="{{ url_for('main.settings') }}" novalidate>
+      {{ profile_form.hidden_tag() }}
+      <input type="hidden" name="action" value="update_profile" />
+      <div class="form-group">
+        <label class="form-label" for="profile-full_name">{{ profile_form.full_name.label.text }}</label>
+        {{ profile_form.full_name(id="profile-full_name", class="form-control") }}
+        {% for error in profile_form.full_name.errors %}
+          <div class="field-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email address</label>
+        <input class="form-control" value="{{ current_user.email }}" disabled />
+      </div>
+      <button type="submit" class="btn btn-primary">Save Profile</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2 style="font-size:1.15rem; margin-bottom:0.9rem;">Change Password</h2>
+    <form method="POST" action="{{ url_for('main.settings') }}" novalidate>
+      {{ password_form.hidden_tag() }}
+      <input type="hidden" name="action" value="change_password" />
+      <div class="form-group">
+        <label class="form-label" for="password-current_password">{{ password_form.current_password.label.text }}</label>
+        {{ password_form.current_password(id="password-current_password", class="form-control") }}
+        {% for error in password_form.current_password.errors %}
+          <div class="field-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="password-new_password">{{ password_form.new_password.label.text }}</label>
+        {{ password_form.new_password(id="password-new_password", class="form-control") }}
+        {% for error in password_form.new_password.errors %}
+          <div class="field-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="password-confirm_password">{{ password_form.confirm_password.label.text }}</label>
+        {{ password_form.confirm_password(id="password-confirm_password", class="form-control") }}
+        {% for error in password_form.confirm_password.errors %}
+          <div class="field-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <button type="submit" class="btn btn-primary">Update Password</button>
+    </form>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="font-size:1.15rem; margin-bottom:0.4rem;">Privacy &amp; Data Control</h2>
+  <p class="muted" style="margin-bottom:1rem;">
+    You currently have <strong>{{ scan_count }}</strong> saved scan record(s) in your private history.
+  </p>
+  <form method="POST" action="{{ url_for('main.clear_history') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+    <button type="submit" class="btn btn-danger" {% if scan_count == 0 %}disabled{% endif %}>
+      Clear My Scan History
+    </button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,99 @@
+text,label,category,message_type
+"URGENT! Your bank account will be blocked today. Verify your KYC immediately by clicking http://bank-verify-example.com",Scam,Banking phishing,SMS
+"Dear customer, your debit card has been suspended due to incomplete KYC. Update details now at http://kyc-secure-update.xyz",Scam,Banking phishing,SMS
+"Alert: Unusual login detected on your netbanking. Confirm your PIN and OTP within 15 minutes at http://192.168.1.45/login",Scam,Banking phishing,SMS
+"Your SBI account will be deactivated tonight unless you verify PAN card here: http://bit.ly/sbi-kyc-check",Scam,Banking phishing,SMS
+"Final warning: Failure to re-verify your bank profile today will result in permanent freeze. Click http://secure-bank-portal.top",Scam,Banking phishing,Email
+"Congratulations! You have won $5,000 in the Mega Rewards draw. Claim your prize now by paying a small processing fee at http://prize-claim-win.com",Scam,Prize / Lottery scam,SMS
+"WINNER ALERT: Your mobile number was selected for a brand new iPhone 16! Tap http://tinyurl.com/claim-iphone-now to confirm shipping.",Scam,Prize / Lottery scam,WhatsApp
+"You are our lucky weekly winner of Rs 2,50,000! Share your bank account number and IFSC code to receive the transfer today.",Scam,Prize / Lottery scam,WhatsApp
+"Claim your free $1000 Amazon gift voucher before midnight! Only 3 spots left. Visit http://amz-reward-gift.click",Scam,Prize / Lottery scam,Email
+"Your package delivery failed due to an incomplete address. Pay $2.99 redelivery fee at http://post-track-fee.com",Scam,Delivery phishing,SMS
+"USPS Notice: Your parcel is held at our warehouse. Update your zip code and card details at http://usps-redeliver-help.xyz",Scam,Delivery phishing,SMS
+"FedEx Express: Customs duty pending for shipment #88412. Click http://bit.ly/fedex-duty-pay immediately to avoid return.",Scam,Delivery phishing,Email
+"DHL Courier: Unable to deliver package today. Confirm home address and CVV for verification at http://dhl-verify-parcel.top",Scam,Delivery phishing,SMS
+"Work from home and earn $500 daily! No experience needed. Send a $25 registration fee to unlock your starter kit.",Scam,Job / Investment scam,WhatsApp
+"Part-time remote job offer: Like YouTube videos and earn Rs 3000 per day. Join our Telegram recruiter immediately.",Scam,Job / Investment scam,WhatsApp
+"Guaranteed 40% weekly crypto returns! Deposit 0.05 BTC today into our VIP trading pool before registration closes.",Scam,Job / Investment scam,Email
+"HR Team: Your resume was shortlisted for an executive role. Pay refundable laptop security deposit to confirm onboarding.",Scam,Job / Investment scam,Email
+"Your Netflix subscription payment failed. Update your credit card within 24 hours at http://netflix-billing-fix.com to avoid suspension.",Scam,Account / Credential phishing,Email
+"Apple ID locked for security reasons. Verify your password and recovery questions immediately at http://apple-support-verify.xyz",Scam,Account / Credential phishing,Email
+"Microsoft Security: Your email mailbox is full and will stop receiving mail today. Re-authenticate here: http://ms-mail-quota.click",Scam,Account / Credential phishing,Email
+"WhatsApp Support: Your account was reported and will be banned in 2 hours. Send the 6-digit verification code we just texted you.",Scam,Account / Credential phishing,WhatsApp
+"Hi Mom, I lost my phone and I'm texting from a friend's number. Can you urgently transfer $400 for an emergency bill? I'll pay back tonight.",Scam,Impersonation scam,WhatsApp
+"Income Tax Refund of Rs 18,450 approved! Submit your bank login and ATM PIN on http://tax-refund-claim.in.net to receive credit.",Scam,Tax / Government scam,SMS
+"Electricity bill overdue! Your power connection will be disconnected tonight at 9 PM. Call +1-800-555-0199 immediately.",Scam,Utility threat scam,SMS
+"Your PayPal account has limited access. Confirm your SSN and card details now at http://paypal-resolution-center.top",Scam,Account / Credential phishing,Email
+"URGENT: Suspicious wire transfer of $1,950 initiated. If not you, cancel immediately by entering your password at http://cancel-wire-alert.com",Scam,Banking phishing,SMS
+"Earn guaranteed passive income with AI forex bot! Double your investment in 7 days. Reply YES to claim your VIP slot.",Scam,Job / Investment scam,SMS
+"Your parcel from BlueDart could not be delivered. Click http://rb.gy/parcel-kyc and pay Rs 15 re-attempt charge.",Scam,Delivery phishing,SMS
+"Exclusive scholarship grant of $10,000 approved for you! Pay $50 administrative release fee via gift card today.",Scam,Prize / Lottery scam,Email
+"IT Helpdesk: Mandatory password expiry today. Click http://corp-sso-reset.xyz and enter your current password and MFA code.",Scam,Account / Credential phishing,Email
+"Attention! Your SIM card will be blocked within 2 hours due to pending eKYC. Download remote support app and share screen.",Scam,Banking phishing,SMS
+"You received a secret admirer gift! Log in with your Instagram password at http://ig-gift-view.com to see who sent it.",Scam,Account / Credential phishing,WhatsApp
+"Loan pre-approved up to $25,000 with zero credit check! Send upfront insurance deposit of $150 to release funds today.",Scam,Job / Investment scam,SMS
+"Customs notice: Illegal items found in your parcel. Legal action will start today unless you call our officer and pay settlement.",Scam,Utility threat scam,SMS
+"Your Amazon Prime membership will auto-renew for $299 today. Cancel immediately at http://amzn-cancel-refund.xyz",Scam,Account / Credential phishing,Email
+"Hi! Please share the 6-digit OTP you just received by mistake, I entered your phone number accidentally.",Scam,Account / Credential phishing,WhatsApp
+"Bank Reward Points worth Rs 8,500 expiring tonight! Redeem now at http://hdfc-points-redeem.top by entering card CVV.",Scam,Banking phishing,SMS
+"Dear user, your Google Workspace storage is exceeded. Verify billing card at http://google-storage-billing.click within 12 hours.",Scam,Account / Credential phishing,Email
+"Final Notice: Traffic challan #9921 unpaid. Court summons issued unless paid immediately at http://echallan-pay-now.xyz",Scam,Tax / Government scam,SMS
+"Crypto Airdrop! Connect your wallet seed phrase at http://eth-claim-bonus.top to receive 2.5 ETH reward.",Scam,Job / Investment scam,WhatsApp
+"Your bank statement for March 2026 is now available. Please log in to the official mobile app to view it.",Legitimate,General legitimate,Email
+"Reminder: Your dental appointment with Dr. Patel is scheduled for tomorrow at 10:30 AM. Reply C to confirm.",Legitimate,General legitimate,SMS
+"Your Amazon order #114-5839201 has been delivered and left at the front porch.",Legitimate,General legitimate,SMS
+"Hey, are we still meeting at the coffee shop at 5 PM? Let me know once you leave work.",Legitimate,General legitimate,WhatsApp
+"Team meeting moved to Conference Room B at 2:00 PM today. Please bring the Q2 roadmap slides.",Legitimate,General legitimate,Email
+"Your OTP for logging into your account is 482910. Never share this code with anyone, including bank staff.",Legitimate,General legitimate,SMS
+"Hi Alex, thanks for sending over the project proposal. I'll review the budget section and reply by Friday.",Legitimate,General legitimate,Email
+"Your monthly electricity bill of $64.20 has been generated. Auto-pay is scheduled for the 15th of this month.",Legitimate,General legitimate,Email
+"Delivery update: Your courier from Flipkart is out for delivery today between 2 PM and 6 PM.",Legitimate,General legitimate,SMS
+"Happy birthday! Wishing you a wonderful year ahead. Let's catch up over dinner this weekend.",Legitimate,General legitimate,WhatsApp
+"Flight AI-204 from Delhi to Bengaluru is on time. Boarding begins at Gate 12 at 07:45 AM.",Legitimate,General legitimate,SMS
+"Thank you for your payment of $42.50 at Metro Supermarket using card ending in 4821.",Legitimate,General legitimate,SMS
+"Please find attached the minutes from Monday's sprint retrospective. Let me know if anything needs edits.",Legitimate,General legitimate,Email
+"Can you pick up milk and bread on your way home? I'm already cooking dinner.",Legitimate,General legitimate,WhatsApp
+"Your library book 'Designing Data-Intensive Applications' is due in 3 days. You can renew it from your library portal.",Legitimate,General legitimate,Email
+"Security alert: A new sign-in was detected on Linux. If this was you, no action is needed.",Legitimate,General legitimate,Email
+"Your train ticket PNR 4518293012 is confirmed. Coach B2, Seat 34. Have a safe journey.",Legitimate,General legitimate,SMS
+"Hey team, I pushed the latest bug fix to the staging branch. Could someone review the pull request when free?",Legitimate,General legitimate,WhatsApp
+"Invoice #INV-2026-089 for your cloud hosting subscription ($19.00) has been paid successfully.",Legitimate,General legitimate,Email
+"Doctor's clinic update: Lab test results are ready for collection at the reception desk between 9 AM and 5 PM.",Legitimate,General legitimate,SMS
+"Your GitHub pull request #42 was approved and merged by Sarah.",Legitimate,General legitimate,Email
+"Just landed safely at the airport! Will message you once I reach the hotel.",Legitimate,General legitimate,WhatsApp
+"Reminder: School parent-teacher conference is scheduled for Saturday morning from 9:30 AM to 11:00 AM.",Legitimate,General legitimate,Email
+"Your cab has arrived outside the main entrance. Vehicle number KA-01-AB-1234.",Legitimate,General legitimate,SMS
+"Weekly newsletter: 5 tips for organizing your home workspace and improving focus.",Legitimate,General legitimate,Email
+"Mom asked if everyone is coming over for Sunday lunch. Please confirm by tonight.",Legitimate,General legitimate,WhatsApp
+"Your credit card statement balance is $312.40 with minimum due $25.00 by April 20.",Legitimate,General legitimate,Email
+"Package status: Your parcel arrived at the local sorting facility and will be delivered tomorrow.",Legitimate,General legitimate,SMS
+"Thanks for attending today's Python workshop! Slides are uploaded to the course portal.",Legitimate,General legitimate,Email
+"Hey, I'm running 10 minutes late because of traffic. Go ahead and order starters!",Legitimate,General legitimate,WhatsApp
+"Your gym membership renewal succeeded for April. Thank you for staying active with us.",Legitimate,General legitimate,Email
+"Water supply maintenance in Sector 4 will take place tomorrow from 11 AM to 1 PM.",Legitimate,General legitimate,SMS
+"Hi, could you send me the notes from today's lecture when you get a chance?",Legitimate,General legitimate,WhatsApp
+"Your prescription is ready for pickup at City Pharmacy. Open until 8:00 PM today.",Legitimate,General legitimate,SMS
+"Welcome to ScamShield! Your account preferences have been saved.",Legitimate,General legitimate,Email
+"Checking in—did you reach home safely after the concert?",Legitimate,General legitimate,WhatsApp
+"Your salary slip for March has been uploaded to the HR employee self-service portal.",Legitimate,General legitimate,Email
+"Parking receipt: Paid $6.00 for 2 hours at Central Garage.",Legitimate,General legitimate,SMS
+"Let's reschedule our Tuesday 1:1 to Wednesday at 3 PM if that works for you.",Legitimate,General legitimate,Email
+"Your internet plan renewal is complete. Speed: 200 Mbps unlimited.",Legitimate,General legitimate,SMS
+"URGENT: Your PayPal wallet is suspended! Verify identity within 1 hour at http://pp-verify-user.xyz",Scam,Account / Credential phishing,Email
+"Congratulations! Selected for $2,000 government relief grant. Enter bank details at http://gov-relief-claim.top",Scam,Tax / Government scam,SMS
+"Last chance! Your courier could not clear customs. Pay Rs 99 fee at http://tinyurl.com/customs-clear-99",Scam,Delivery phishing,SMS
+"Hi, I am a recruiter from Global Tech. Earn $400/day reviewing products online! Message us on WhatsApp now.",Scam,Job / Investment scam,WhatsApp
+"Security warning: Your bank card is frozen! Call our toll-free desk or verify PIN at http://card-unblock-help.click",Scam,Banking phishing,SMS
+"Your Apple Pay has been disabled due to suspicious activity. Confirm card number at http://apple-pay-fix.com",Scam,Account / Credential phishing,SMS
+"Claim your guaranteed 10x crypto profit today! Send USDT to our smart pool before midnight.",Scam,Job / Investment scam,WhatsApp
+"Your WhatsApp backup failed and messages will be deleted today. Verify phone OTP at http://wa-backup-verify.xyz",Scam,Account / Credential phishing,WhatsApp
+"Reminder: Quarterly tax filing deadline is next month. Visit your official portal or consult your accountant.",Legitimate,General legitimate,Email
+"Hey, I left my umbrella at your place yesterday. Can I pick it up tomorrow evening?",Legitimate,General legitimate,WhatsApp
+"Your flight check-in window is now open. Use the airline app to select your seat.",Legitimate,General legitimate,SMS
+"Monthly savings interest of $14.82 has been credited to your account.",Legitimate,General legitimate,SMS
+"Please review the updated project schedule before Friday's client call.",Legitimate,General legitimate,Email
+"Your grocery delivery is 5 stops away. Driver will call when outside.",Legitimate,General legitimate,SMS
+"Happy anniversary to both of you! Hope you have a great celebration.",Legitimate,General legitimate,WhatsApp
+"Your software license renewal notice: No action needed as auto-renew is active.",Legitimate,General legitimate,Email
+"Bank alert: ATM cash withdrawal of $100 completed at Main Street branch.",Legitimate,General legitimate,SMS
+"See you at the gym at 6:30 PM!",Legitimate,General legitimate,WhatsApp

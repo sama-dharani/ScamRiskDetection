@@ -1,0 +1,52 @@
+{% extends "workspace_base.html" %}
+
+{% block title %}Feedback · ScamShield{% endblock %}
+
+{% block workspace_content %}
+<div class="card">
+  <h1>Prediction Feedback</h1>
+  <p class="muted" style="margin-top:0.25rem; margin-bottom:1.1rem;">
+    Report inaccurate classifications so future model updates can improve detection quality.
+  </p>
+
+  {% if has_scans %}
+    <form method="POST" action="{{ url_for('main.feedback') }}">
+      {{ form.hidden_tag() }}
+      <div class="form-group">
+        <label class="form-label" for="scan_id">{{ form.scan_id.label.text }}</label>
+        {{ form.scan_id(id="scan_id", class="form-control") }}
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="reported_label">{{ form.reported_label.label.text }}</label>
+        {{ form.reported_label(id="reported_label", class="form-control", style="max-width:240px;") }}
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="comment">{{ form.comment.label.text }}</label>
+        {{ form.comment(id="comment", class="form-control", rows="3", placeholder="Optional explanation...") }}
+      </div>
+      <button type="submit" class="btn btn-primary">Submit Feedback</button>
+    </form>
+  {% else %}
+    <p class="muted">You haven't scanned any messages yet. <a href="{{ url_for('scanner.scan_message') }}">Run a scan</a> first.</p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2 style="font-size:1.15rem; margin-bottom:0.85rem;">Your Submitted Feedback</h2>
+  {% if submitted_feedback %}
+    <div class="indicator-list">
+      {% for fb in submitted_feedback %}
+        <div class="indicator-item">
+          <div>
+            <strong>Scan #{{ fb.scan_id }}</strong>
+            {% if fb.comment %}<div class="muted" style="font-size:0.9rem;">{{ fb.comment }}</div>{% endif %}
+          </div>
+          <span class="badge badge-{{ fb.reported_label|lower }}">Reported: {{ fb.reported_label }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="muted">No feedback submitted yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

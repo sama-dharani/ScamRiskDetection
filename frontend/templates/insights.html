@@ -1,0 +1,94 @@
+{% extends "workspace_base.html" %}
+
+{% block title %}Threat Insights · ScamShield{% endblock %}
+
+{% block workspace_content %}
+<div class="card">
+  <span class="eyebrow">Analytics</span>
+  <h1>Threat Insights</h1>
+  <p class="muted" style="margin-top:0.25rem;">
+    Descriptive trends across your {{ total_scans }} scanned message(s), paired with model validation benchmarks.
+  </p>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <h2 style="font-size:1.15rem; margin-bottom:0.85rem;">Scam Categories Detected</h2>
+    {% if category_counts %}
+      <div style="display:grid; gap:0.75rem;">
+        {% for cat, count in category_counts %}
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:0.9rem; margin-bottom:0.25rem;">
+              <span>{{ cat }}</span>
+              <strong>{{ count }}</strong>
+            </div>
+            <div class="score-bar-track">
+              <div class="score-bar-fill" style="width: {{ ((count / total_scans) * 100)|round(1) if total_scans else 0 }}%;"></div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted">Scan messages to populate category analytics.</p>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h2 style="font-size:1.15rem; margin-bottom:0.85rem;">Risk Severity &amp; Channels</h2>
+    {% if total_scans %}
+      <div style="display:grid; gap:0.65rem; margin-bottom:1.25rem;">
+        {% for level in ['Critical', 'High', 'Medium', 'Low'] %}
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="badge badge-{{ level|lower }}">{{ level }}</span>
+            <strong>{{ risk_counts.get(level, 0) }}</strong>
+          </div>
+        {% endfor %}
+      </div>
+      <h3 style="font-size:1rem; margin-bottom:0.5rem;">By Message Channel</h3>
+      <div style="display:grid; gap:0.4rem;">
+        {% for ch in ['SMS', 'Email', 'WhatsApp'] %}
+          <div style="display:flex; justify-content:space-between; font-size:0.92rem;">
+            <span class="muted">{{ ch }}</span>
+            <strong>{{ channel_counts.get(ch, 0) }}</strong>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted">No scans recorded yet.</p>
+    {% endif %}
+  </div>
+</div>
+
+{% if model_metrics %}
+<div class="card">
+  <h2 style="font-size:1.15rem; margin-bottom:0.35rem;">ML Classifier Benchmark (Holdout Split)</h2>
+  <p class="muted" style="font-size:0.88rem; margin-bottom:1rem;">
+    Selected model: <strong>{{ model_metrics.selected_model }}</strong> (evaluated on {{ model_metrics.test_size }} holdout messages out of {{ model_metrics.dataset_size }}).
+  </p>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Accuracy</th>
+          <th>Precision</th>
+          <th>Recall</th>
+          <th>F1 Score</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for name, m in model_metrics.candidates.items() %}
+          <tr>
+            <td><strong>{{ name }}</strong></td>
+            <td>{{ "%.1f"|format(m.accuracy * 100) }}%</td>
+            <td>{{ "%.1f"|format(m.precision * 100) }}%</td>
+            <td>{{ "%.1f"|format(m.recall * 100) }}%</td>
+            <td>{{ "%.1f"|format(m.f1 * 100) }}%</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+{% endblock %}
