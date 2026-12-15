@@ -1,49 +1,57 @@
-# ScamShield
+# ScamShield — AI Personal Fraud Guardian
 
-AI-powered personal fraud guardian for analysing suspicious SMS, email, and WhatsApp messages.
+**ScamShield** is a full-stack web application that analyses suspicious SMS, email, and WhatsApp messages using Machine Learning, rule-based indicators, and static URL checks to explain potential scams and provide actionable safety steps.
 
-## Features
+---
 
-- **Landing Page & Authentication**: Email + password registration/login, CSRF protection, HttpOnly session cookies, login rate limiting, and time-limited password reset links.
-- **Multi-Layer Detection Engine**:
-  - **ML Classifier**: TF-IDF + Logistic Regression / MultinomialNB / Calibrated Linear SVM comparison (`ml/train.py`, `ml/evaluate.py`).
-  - **Rule Indicator Engine**: Detects urgency, threats, credential requests, financial lures, and link prompts with plain-English explanations.
-  - **Static URL Analyzer**: Inspects extracted links without opening them (HTTPS, IP hostnames, shorteners, lookalike indicators).
-  - **Risk Engine**: Combines signals into a `0–100` risk score (`Low`, `Medium`, `High`, `Critical`) while keeping model confidence separate.
-- **Protected Workspace**: Dynamic overview dashboard, message scanner, detailed 7-section results page (simple + expandable technical explanations), downloadable PDF reports, searchable scan history, threat insights, feedback reporting, and account privacy settings.
+## Live Links
 
-## Project Structure
+- **Frontend (Vercel):** https://scam-risk-detection.vercel.app
+- **Backend (Render):** https://scamriskdetection-folder.onrender.com
+- **Health Check:** https://scamriskdetection-folder.onrender.com/health
 
-- `frontend/` — HTML templates, dark-navy CSS, and client-side JavaScript
-- `backend/` — Flask app factory (`app.py`), route blueprints (`routes/`), detection & PDF services (`services/`), and SQLite models (`database/`)
-- `ml/` — Labelled dataset (`dataset/`), training & evaluation scripts (`train.py`, `evaluate.py`), and saved model artifacts (`saved_models/`)
-- `tests/` — Unit and end-to-end tests
+*(Note: On Render's free tier, the first request after inactivity may take ~30–50 seconds to wake up.)*
 
-## Setup & Run
+---
 
+## Architecture
+
+```mermaid
+flowchart LR
+    User["User Browser"] --> Vercel["Vercel (vercel.json Rewrite Proxy)"]
+    Vercel --> Render["Render (Gunicorn + Flask Backend)"]
+    Render --> Detection["Detection Pipeline<br/>(ML Engine + Rule Engine + URL Analyzer + Risk Engine)"]
+    Render --> DB["SQLite / PostgreSQL<br/>(Users, Scan History, Feedback)"]
+```
+
+- **Frontend & Proxy (`vercel.json`, `.vercelignore`, `robots.txt`):** Vercel serves the public domain (`https://scam-risk-detection.vercel.app`) and rewrites all requests to the Render backend without exposing backend source files.
+- **Backend (`app.py`, `render.yaml`, `backend/`):** Flask + Gunicorn serves the UI templates (`frontend/`), authentication, PDF report export, and `/api/scan`.
+- **Detection Pipeline (`backend/services/`, `ml/`):** Combines TF-IDF + `LinearSVM` (`ml/saved_models/scam_detector.joblib`), phishing phrase rules, and static URL inspection into a `0–100` risk score with simple and technical explanations.
+
+---
+
+## How to Run Locally
+
+### 1. Setup Virtual Environment & Dependencies
 ```powershell
 python -m venv venv
 .\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-Train and evaluate the ML model (already trained in `ml/saved_models/`):
-
+### 2. Train & Evaluate the ML Model *(optional, pre-trained model is included)*
 ```powershell
 python -m ml.train
 python -m ml.evaluate
 ```
 
-Run the Flask server:
-
+### 3. Start the Application
 ```powershell
 python -m backend.app
 ```
-
 Open `http://127.0.0.1:5000` in your browser.
 
-## Run Tests
-
+### 4. Run Tests
 ```powershell
 python -m unittest discover -s tests -v
 ```
