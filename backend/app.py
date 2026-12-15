@@ -4,9 +4,9 @@ import os
 from pathlib import Path
 
 from flask import Flask, jsonify
-
 from flask_login import LoginManager
 from flask_wtf.csrf import CSRFProtect
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 from backend.database.models import User, db
 from backend.routes.auth import auth_bp
@@ -40,9 +40,15 @@ def create_app(test_config: dict | None = None) -> Flask:
         "SECRET_KEY", "dev-secret-key-change-before-production"
     )
 
-    # SQLite database configuration for users, scan history, and feedback.
-    DATABASE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    app.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{DATABASE_PATH}"
+    # Database configuration: use DATABASE_URL in production if set, else local SQLite.
+    database_url = os.environ.get("DATABASE_URL")
+    if database_url:
+        if database_url.startswith("postgres://"):
+            database_url = database_url.replace("postgres://", "postgresql://", 1)
+        app.config["SQLALCHEMY_DATABASE_URI"] = database_url
+    else:
+        DATABASE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        app.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{DATABASE_PATH}"
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
     # Harden session cookies against client-side script access and cross-site leaks.
@@ -51,6 +57,8 @@ def create_app(test_config: dict | None = None) -> Flask:
 
     if test_config:
         app.config.update(test_config)
+    else:
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 
     db.init_app(app)
     csrf.init_app(app)
