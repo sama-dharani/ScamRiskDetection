@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "https://scamriskdetection-folder.onrender.com/$1"
+    }
+  ]
+}

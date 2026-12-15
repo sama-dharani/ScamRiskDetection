@@ -1,0 +1,12 @@
+backend/
+ml/
+tests/
+frontend/
+venv/
+app.py
+render.yaml
+requirements.txt
+README.md
+.gitignore
+*.py
+*.db

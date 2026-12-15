@@ -54,6 +54,8 @@ def create_app(test_config: dict | None = None) -> Flask:
     # Harden session cookies against client-side script access and cross-site leaks.
     app.config["SESSION_COOKIE_HTTPONLY"] = True
     app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+    # Allow reverse-proxy domains (e.g. Vercel -> Render) while keeping CSRF token validation active.
+    app.config["WTF_CSRF_SSL_STRICT"] = False
 
     if test_config:
         app.config.update(test_config)
